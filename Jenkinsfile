@@ -97,6 +97,15 @@ pipeline {
             }
         }
 
+        stage('Verify Docker Access') {
+            steps {
+                sh '''
+                    docker --version
+                    docker info
+                '''
+            }
+        }
+
     }
 
     post {
