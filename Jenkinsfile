@@ -106,6 +106,42 @@ pipeline {
             }
         }
 
+        stage('Push Images to AWS ECR') {
+            steps {
+                sh '''
+                    set -eu
+
+                    AWS_REGION=$(aws configure get region)
+                    AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+
+                    ECR_REGISTRY="${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com"
+
+                    BACKEND_REPO="${ECR_REGISTRY}/taskforge-backend"
+                    FRONTEND_REPO="${ECR_REGISTRY}/taskforge-frontend"
+
+                    echo "Logging in to ECR"
+
+                    aws ecr get-login-password --region "$AWS_REGION" |
+                        docker login --username AWS --password-stdin "$ECR_REGISTRY"
+
+                    docker tag taskforge-backend:${BUILD_NUMBER} "$BACKEND_REPO:${BUILD_NUMBER}"
+                    docker tag taskforge-backend:latest "$BACKEND_REPO:latest"
+
+                    docker tag taskforge-frontend:${BUILD_NUMBER} "$FRONTEND_REPO:${BUILD_NUMBER}"
+                    docker tag taskforge-frontend:latest "$FRONTEND_REPO:latest"
+
+                    docker push "$BACKEND_REPO:${BUILD_NUMBER}"
+                    docker push "$BACKEND_REPO:latest"
+
+                    docker push "$FRONTEND_REPO:${BUILD_NUMBER}"
+                    docker push "$FRONTEND_REPO:latest"
+
+                    docker logout "$ECR_REGISTRY"
+
+                    echo "Both images pushed successfully"
+                '''
+            }
+        }
     }
 
     post {
