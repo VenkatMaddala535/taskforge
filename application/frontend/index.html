@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskForge | Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <h2>⚡ TaskForge</h2>
+
+        <nav>
+            <a class="active" href="#">Dashboard</a>
+            <a href="#tasks">My Tasks</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>TaskForge v1.0</p>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="header">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome back! Manage your work.</p>
+            </div>
+            <span class="avatar">V</span>
+        </header>
+
+        <section class="stats">
+            <div class="stat-card">
+                <p>Total Tasks</p>
+                <h2 id="total">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Pending</p>
+                <h2 id="pending">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>In Progress</p>
+                <h2 id="progress">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Completed</p>
+                <h2 id="completed">0</h2>
+            </div>
+        </section>
+
+        <section class="task-section" id="tasks">
+
+            <div class="section-heading">
+                <div>
+                    <h2>My Tasks</h2>
+                    <p>Track and manage your activities.</p>
+                </div>
+                <button id="addBtn">+ Add Task</button>
+            </div>
+
+            <form id="taskForm" class="task-form">
+                <input id="title" placeholder="Task title" required>
+                <input id="description" placeholder="Task description">
+                <button type="submit">Save Task</button>
+                <button type="button" id="cancelBtn" class="cancel">Cancel</button>
+            </form>
+
+            <div id="taskList" class="task-list">
+                <p>Loading tasks...</p>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
+
