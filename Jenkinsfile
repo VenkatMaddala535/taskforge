@@ -87,6 +87,16 @@ pipeline {
                 '''
             }
         }
+
+        stage('Verify AWS Access') {
+            steps {
+                sh '''
+                    aws --version
+                    aws sts get-caller-identity
+                '''
+            }
+        }
+
     }
 
     post {
